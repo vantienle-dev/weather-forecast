@@ -1,0 +1,21 @@
+<article class="hourly-card">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Next hours</p>
+      <h2>Hourly forecast</h2>
+    </div>
+    <span>{{ unitSymbol(temperatureUnit()) }}</span>
+  </div>
+
+  <div class="hourly-list">
+    @for (hour of hourly().slice(0, 8); track hour.time) {
+      <div class="hour-item">
+        <span class="hour-time">{{ formatHour(hour.time) }}</span>
+        <span class="hour-icon">{{ hour.condition.icon }}</span>
+        <strong>{{ temperature(hour.temperature, temperatureUnit()) }}°</strong>
+        <small>{{ hour.condition.label }}</small>
+        <span class="rain">{{ hour.precipitationProbability }}%</span>
+      </div>
+    }
+  </div>
+</article>

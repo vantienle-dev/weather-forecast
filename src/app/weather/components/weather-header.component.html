@@ -1,0 +1,95 @@
+<header class="topbar">
+  <form class="search" (ngSubmit)="searchSubmit.emit()">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQueryChange.emit($event)"
+      name="city"
+      placeholder="Search city..."
+      autocomplete="off"
+      aria-label="Search city"
+    />
+    @if (searchLoading()) {
+      <span class="search-status">Loading</span>
+    }
+  </form>
+
+  <div class="header-actions">
+    <div class="city-picker">
+      <ng-container
+        [(value)]="selectedCityName"
+        [items]="selectItems()"
+        (onValueChange)="onValueChange($event)"
+        rdxSelectRoot
+      >
+        <div class="select-label" rdxSelectLabel>Location</div>
+        <button
+          class="select-control"
+          type="button"
+          rdxSelectTrigger
+          aria-label="Choose a city"
+        >
+          <span class="selected-country-flag" aria-hidden="true">
+            {{ countryFlag(selectedCity().countryCode) }}
+          </span>
+          <span #display="rdxSelectedValue" rdxSelectValue>
+            {{ display.slotText() }}
+          </span>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </button>
+
+        <ng-template rdxSelectPortal>
+          <div [sideOffset]="6" align="start" rdxSelectPositioner>
+            <div class="select-popup" rdxSelectPopup>
+              <div class="select-list" rdxSelectList>
+                @for (city of cityOptions(); track city.name) {
+                  <div
+                    class="select-item"
+                    [value]="city.name"
+                    rdxSelectItem
+                  >
+                    <span
+                      class="select-item-indicator"
+                      rdxSelectItemIndicator
+                      aria-hidden="true"
+                    >
+                      ✓
+                    </span>
+                    <span rdxSelectItemText>
+                      {{ countryFlag(city.countryCode) }} {{ city.name }},
+                      {{ city.countryCode }}
+                    </span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </ng-container>
+    </div>
+
+    <button
+      class="unit-toggle"
+      type="button"
+      (click)="unitToggle.emit()"
+      [attr.aria-label]="
+        'Switch to ' +
+        (temperatureUnit() === 'celsius' ? 'fahrenheit' : 'celsius')
+      "
+    >
+      <strong>{{ temperatureUnit() === 'celsius' ? '°C' : '°F' }}</strong>
+      <span>{{ temperatureUnit() === 'celsius' ? '°F' : '°C' }}</span>
+    </button>
+  </div>
+
+  @if (searchResults().length > 0) {
+    <div class="search-results">
+      @for (city of searchResults(); track city.name + city.countryCode) {
+        <button type="button" (click)="selectSearchResult(city)">
+          <strong>{{ city.name }}</strong>
+          <span>{{ city.country }}</span>
+        </button>
+      }
+    </div>
+  }
+</header>

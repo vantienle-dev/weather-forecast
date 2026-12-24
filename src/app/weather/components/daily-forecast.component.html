@@ -1,0 +1,31 @@
+<article class="forecast-panel">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Plan ahead</p>
+      <h2>5-day forecast</h2>
+    </div>
+  </div>
+
+  <div class="forecast-list">
+    @for (day of daily(); track day.date) {
+      <div class="forecast-row">
+        <div class="forecast-day">
+          <strong>{{ formatDay(day.date) }}</strong>
+          <span>{{ day.date.slice(5) }}</span>
+        </div>
+        <div class="forecast-condition">
+          <span>{{ day.condition.icon }}</span>
+          <small>{{ day.condition.label }}</small>
+        </div>
+        <div class="forecast-range">
+          <span> {{ temperature(day.temperatureMin, temperatureUnit()) }}° </span>
+          <div class="temperature-bar">
+            <i [style.width.%]="temperatureBarWidth(day.temperatureMin, day.temperatureMax)"></i>
+          </div>
+          <strong> {{ temperature(day.temperatureMax, temperatureUnit()) }}° </strong>
+        </div>
+        <span class="forecast-rain"> {{ day.precipitationProbability }}% rain </span>
+      </div>
+    }
+  </div>
+</article>

@@ -1,0 +1,30 @@
+<aside class="cities-panel">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Explore</p>
+      <h2>Other large cities</h2>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="mini-loading">Loading cities...</div>
+  } @else {
+    @for (item of snapshots(); track item.location.name) {
+      <button
+        class="city-card"
+        type="button"
+        (click)="citySelect.emit(item.location)"
+      >
+        <span class="city-country">{{ item.location.countryCode }}</span>
+        <span class="city-name">{{ item.location.name }}</span>
+        <span class="city-condition">
+          {{ item.current.condition.label }}
+        </span>
+        <span class="city-icon">{{ item.current.condition.icon }}</span>
+        <strong>
+          {{ temperature(item.current.temperature, temperatureUnit()) }}°
+        </strong>
+      </button>
+    }
+  }
+</aside>

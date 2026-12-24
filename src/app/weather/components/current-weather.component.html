@@ -1,0 +1,30 @@
+<article class="current-card">
+  <div class="current-heading">
+    <div>
+      <p class="eyebrow">{{ snapshot().location.country }}</p>
+      <h1>{{ snapshot().location.name }}</h1>
+      <p class="local-time">{{ formatHour(snapshot().current.time) }} local time</p>
+    </div>
+    <span class="hero-icon">{{ snapshot().current.condition.icon }}</span>
+  </div>
+
+  <div class="temperature-row">
+    <strong> {{ temperature(snapshot().current.temperature, temperatureUnit()) }}° </strong>
+    <div>
+      <span>{{ snapshot().current.condition.label }}</span>
+      <small>
+        Feels like
+        {{ temperature(snapshot().current.apparentTemperature, temperatureUnit()) }}°
+      </small>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <span><b>Humidity</b>{{ snapshot().current.humidity }}%</span>
+    <span>
+      <b>Wind</b>
+      {{ round(snapshot().current.windSpeed) }} km/h
+      {{ windDirection(snapshot().current.windDirection) }}
+    </span>
+  </div>
+</article>

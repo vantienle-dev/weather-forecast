@@ -1,11 +1,17 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { routes } from './app.routes';
+import { provideHttpClient } from '@angular/common/http';
 import { provideClientHydration } from '@angular/platform-browser';
+import { WEATHER_SOURCE } from './weather/weather-source';
+import { OpenMeteoWeatherSource } from './weather/open-meteo-weather-source';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration()
+    provideClientHydration(),
+    provideHttpClient(),
+    {
+      provide: WEATHER_SOURCE,
+      useClass: OpenMeteoWeatherSource,
+    },
   ]
 };
