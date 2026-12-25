@@ -1,0 +1,14 @@
+.user-list {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #ddd;
+}

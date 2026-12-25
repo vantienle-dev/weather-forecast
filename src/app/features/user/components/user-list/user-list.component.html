@@ -1,0 +1,12 @@
+<section class="user-list">
+  <h2>User List</h2>
+
+  @for (user of users; track user.id) {
+    <div class="user-row">
+      <span>{{ user.name }} - {{ user.email }}</span>
+      <button type="button" (click)="deleteUser(user.id)">Delete</button>
+    </div>
+  } @empty {
+    <p>No users available.</p>
+  }
+</section>

@@ -8,14 +8,14 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin } from 'rxjs';
-import { WEATHER_SOURCE } from './weather/weather-source';
-import { City, WeatherSnapshot } from './weather/weather.models';
-import { CITY_OPTIONS, HELSINKI } from './weather/cities';
-import { CurrentWeatherComponent } from './weather/components/current-weather.component';
-import { DailyForecastComponent } from './weather/components/daily-forecast.component';
-import { FeaturedCitiesComponent } from './weather/components/featured-cities.component';
-import { HourlyForecastComponent } from './weather/components/hourly-forecast.component';
-import { WeatherHeaderComponent } from './weather/components/weather-header.component';
+import { WEATHER_SOURCE } from './features/weather/weather-source';
+import { City, WeatherSnapshot } from './features/weather/weather.models';
+import { CITY_OPTIONS, HELSINKI } from './features/weather/cities';
+import { CurrentWeatherComponent } from './features/weather/components/current-weather.component';
+import { DailyForecastComponent } from './features/weather/components/daily-forecast.component';
+import { FeaturedCitiesComponent } from './features/weather/components/featured-cities.component';
+import { HourlyForecastComponent } from './features/weather/components/hourly-forecast.component';
+import { WeatherHeaderComponent } from './features/weather/components/weather-header.component';
 
 @Component({
   encapsulation: ViewEncapsulation.None,

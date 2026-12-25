@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { App } from './app';
-import { WEATHER_SOURCE } from './weather/weather-source';
-import { WeatherSnapshot } from './weather/weather.models';
+import { WEATHER_SOURCE } from './features/weather/weather-source';
+import { WeatherSnapshot } from './features/weather/weather.models';
 
 const snapshot: WeatherSnapshot = {
   location: {

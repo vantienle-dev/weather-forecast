@@ -1,0 +1,11 @@
+<main class="testing-page">
+  <h1>{{ greeting }}</h1>
+  <h2>User Information:</h2>
+  <p>ID: {{ user.id }}</p>
+  <p>Name: {{ user.name }}</p>
+  <p>Email: {{ user.email }}</p>
+  <p>Account Type: {{ user.accountType }}</p>
+  <p>Full Name: {{ user.getFullName() }}</p>
+  <app-user />
+  <app-user-profile />
+</main>

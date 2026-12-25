@@ -1,0 +1,21 @@
+<section class="user-profile">
+  <h2>User Profile</h2>
+
+  <p>Name: {{ name }}</p>
+  <p>Age: {{ age }}</p>
+  <p>Email: {{ email }}</p>
+
+  <label for="profile-name">Name</label>
+  <input id="profile-name" name="profileName" [(ngModel)]="name" type="text" />
+
+  <div class="actions">
+    <button type="button" (click)="increaseAge()">Increase age</button>
+    <button type="button" (click)="decreaseAge()" [disabled]="age === 0">Decrease age</button>
+    <button type="button" (click)="resetAge()">Reset age</button>
+  </div>
+
+  <div class="short-name">
+    <h3>Short Name</h3>
+    <p>{{ 'Angular Developer' | shortName: 7 }}</p>
+  </div>
+</section>
